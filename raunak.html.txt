@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rasmalai ❤️ Kaju Katli</title>
+
+<style>
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(120deg,#ff9a9e,#fad0c4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+  text-align:center;
+  overflow:hidden;
+}
+
+.card{
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  width:90%;
+  max-width:420px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{margin-top:0;}
+button{
+  padding:12px 18px;
+  margin:10px;
+  border:none;
+  border-radius:12px;
+  background:#ff4d6d;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+button:hover{background:#e63956;}
+
+#result{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(140deg,#ff758c,#ff7eb3);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  color:white;
+  font-size:28px;
+  text-align:center;
+}
+
+.heart{
+  position:absolute;
+  color:white;
+  animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+  from{transform:translateY(-100px);}
+  to{transform:translateY(100vh);}
+}
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-love-ambient-110727.mp3">
+</audio>
+
+<div class="card" id="quiz">
+  <h1 id="q">Loading...</h1>
+  <div id="options"></div>
+</div>
+
+<div id="result">
+  <div id="finalText"></div>
+</div>
+
+<script>
+let QUESTIONS = [
+
+{ q:"Who fell first?",
+  options:["Rasmalai 😌","Kaju Katli 😏"],
+  correct:0 },
+
+{ q:"Who said I love you first?",
+  options:["Rasmalai","Kaju Katli"],
+  correct:0 },
+
+{ q:"Who gets jealous faster?",
+  options:["Rasmalai 🙈","Kaju Katli 🔥"],
+  correct:0 },
+
+{ q:"Who loves teasing the other?",
+  options:["Kaju Katli 😏","Rasmalai angel 😇"],
+  correct:0 },
+
+{ q:"Who is more emotional secretly?",
+  options:["Rasmalai","Kaju Katli but hides it"],
+  correct:1 },
+
+{ q:"Who misses the other more?",
+  options:["Rasmalai","Kaju Katli"],
+  correct:0 },
+
+{ q:"Who is more stubborn?",
+  options:["Rasmalai","Kaju Katli"],
+  correct:1 },
+
+{ q:"Who says sorry first after fights?",
+  options:["Rasmalai 😌","Kaju Katli after attitude"],
+  correct:0 },
+
+{ q:"Who loves more?",
+  options:["Rasmalai obviously","Kaju Katli but won’t admit"],
+  correct:0 },
+
+{ q:"Will you stay with your Rasmalai forever? ❤️",
+  options:["Yes 😌","Definitely yes 💍"],
+  correct:1 }
+
+];
+
+let index=0;
+let score=0;
+
+function loadQ(){
+  let q=QUESTIONS[index];
+  document.getElementById("q").innerText=q.q;
+  let opt="";
+  q.options.forEach((o,i)=>{
+    opt+=`<button onclick="answer(${i})">${o}</button>`;
+  });
+  document.getElementById("options").innerHTML=opt;
+}
+
+function answer(i){
+  if(i===QUESTIONS[index].correct) score++;
+  index++;
+  if(index<QUESTIONS.length) loadQ();
+  else showResult();
+}
+
+function showResult(){
+  document.getElementById("quiz").style.display="none";
+  document.getElementById("result").style.display="flex";
+
+  document.getElementById("finalText").innerHTML=
+  `HE SAID YESSS ❤️<br><br>
+   Rasmalai 💖 Kaju Katli<br>
+   Forever & Always`;
+
+  for(let i=0;i<40;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(20+Math.random()*30)+"px";
+    h.style.animationDuration=(2+Math.random()*3)+"s";
+    document.body.appendChild(h);
+  }
+}
+
+loadQ();
+</script>
+
+</body>
+</html>
